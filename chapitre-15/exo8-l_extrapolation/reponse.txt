@@ -1,1 +1,6 @@
+Avec la borne : de 50 à 150 ms, mon partenaire voit la personne continuer à marcher, de 60 à 180 mm. Après 100 ms de silence, elle s'arrête à 180 mm et reste immobile. Quand le silence dépasse 1000 ms, donc après 1050 ms, elle disparaît : à 1100 ms et jusqu'à 2000 ms, elle est ABSENT. Elle ne sort jamais de la salle.
+
+Sans la borne : la personne continue de glisser à 1,2 m par seconde pendant toute la coupure, alors qu'on ne sait plus rien d'elle. Elle franchit la limite de 2000 mm vers 1667 ms ; le premier instant affiché où elle est DEHORS est 1700 ms, à 2040 mm. À 2000 ms, elle est à 2400 mm, au-delà du mur.
+
+Plausible : une tête arrêtée est acceptable, car une personne réelle s'arrête souvent, et la dernière position reste proche de la vérité. Une tête qui glisse sans fin traverse les murs : personne ne bouge ainsi, et l'erreur grandit à chaque instant. On finit par la retirer parce qu'un long silence signifie probablement que la personne est partie ou déconnectée, et personne ne l'annonce. Garder une statue ferait croire qu'elle est encore là.
 
