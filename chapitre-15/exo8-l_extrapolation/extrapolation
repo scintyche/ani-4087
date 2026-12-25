@@ -1,1 +1,44 @@
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
+#include <iostream>
+#include <string>
+
+int main() {
+    long long B = 0, D = 0, W = 0;
+    long long t1 = 0, x1 = 0, t2 = 0, x2 = 0;
+    int m = 0;
+    std::cin >> B >> D >> W >> t1 >> x1 >> t2 >> x2 >> m;
+
+    // Vitesse en mm par ms, en nombre a virgule
+    double v = static_cast<double>(x2 - x1) / static_cast<double>(t2 - t1);
+
+    int dehorsSans = 0, dehorsAvec = 0;
+
+    for (int i = 0; i < m; ++i) {
+        long long u = 0;
+        std::cin >> u;
+        long long e = u - t2; // duree du silence
+
+        long long sans = std::llround(x2 + v * e);
+        bool horsSans = std::llabs(sans) > W;
+        if (horsSans) ++dehorsSans;
+
+        std::cout << u << " SANS " << sans << ' '
+                  << (horsSans ? "DEHORS" : "DEDANS") << " AVEC ";
+
+        if (e > D) {
+            std::cout << "ABSENT\n";
+        } else {
+            // La borne s'applique au temps, pas a la position
+            long long avec = std::llround(x2 + v * std::min(e, B));
+            bool horsAvec = std::llabs(avec) > W;
+            if (horsAvec) ++dehorsAvec;
+            std::cout << avec << ' ' << (horsAvec ? "DEHORS" : "DEDANS") << '\n';
+        }
+    }
+
+    std::cout << "DEHORS SANS " << dehorsSans << " AVEC " << dehorsAvec << '\n';
+    return 0;
+}
 
